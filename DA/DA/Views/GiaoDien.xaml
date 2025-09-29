@@ -1,0 +1,68 @@
+﻿<Window x:Class="DA.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FloorDataForm" Height="500" Width="900">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="3*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Thiết Kế -->
+        <GroupBox Header="Thiết Kế" Grid.Row="0" Grid.Column="0" Margin="5">
+            <StackPanel Margin="10,0,10,0" Height="139">
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Tên loại gạch" Width="100"/>
+                    <TextBox Name="txtTenLoaiGach" Width="150"/>
+                    <Button Content="Chọn" Width="60" Margin="5,0,0,0" Click="Button_Click"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Kích thước" Width="100"/>
+                    <ComboBox Name="cbKichThuoc" Width="150"/>
+                    <Label Content="mm" Margin="5,0,0,0"/>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" Margin="0,5">
+                    <Label Content="Giá gạch" Width="100"/>
+                    <TextBox Name="txtGiaGach" Width="150"/>
+                    <Label Content="Đồng" Margin="5,0,0,0"/>
+                </StackPanel>
+
+                <Button Content="Kiểm tra kho" Width="106" Margin="0,10,0,0" RenderTransformOrigin="0.494,-0.56" Height="19"/>
+            </StackPanel>
+        </GroupBox>
+
+        <!-- Số gạch trong kho -->
+        <GroupBox Header="Số gạch trong kho" Grid.Row="0" Grid.Column="1" Margin="5">
+            <DataGrid Name="dgKho" AutoGenerateColumns="False" IsReadOnly="True" Margin="5">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Tên loại gạch" Binding="{Binding TenLoaiGach}"/>
+                    <DataGridTextColumn Header="Số mảnh tái sử dụng" Binding="{Binding SoManhTaiSuDung}"/>
+                    <DataGridTextColumn Header="Kích thước còn lại" Binding="{Binding KichThuocConLai}"/>
+                    <DataGridTextColumn Header="Mảnh dư còn lại trong kho" Binding="{Binding ManhDuConLai}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <!-- Bảng dữ liệu dưới -->
+        <DataGrid Name="dgSan" Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" 
+                  AutoGenerateColumns="False" Margin="5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Số thứ tự" Binding="{Binding SoThuTu}"/>
+                <DataGridTextColumn Header="Tầng" Binding="{Binding Tang}"/>
+                <DataGridTextColumn Header="Diện tích sàn" Binding="{Binding DienTichSan}"/>
+                <DataGridTextColumn Header="Độ dày sàn" Binding="{Binding DoDaySan}"/>
+                <DataGridTextColumn Header="Tên loại gạch" Binding="{Binding TenLoaiGach}"/>
+                <DataGridTextColumn Header="Kích thước" Binding="{Binding KichThuoc}"/>
+                <DataGridTextColumn Header="Số lượng gạch" Binding="{Binding SoLuongGach}"/>
+                <DataGridTextColumn Header="Chi phí" Binding="{Binding ChiPhi}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
+
